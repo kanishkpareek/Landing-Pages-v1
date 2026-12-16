@@ -15,12 +15,21 @@
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="image" href="/src/assets/images/campus-tour-poster.webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;700;800&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;700;800&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body class="bg-[#FAF8F5] text-[#1A1A1A] antialiased selection:bg-[#CC1F2F] selection:text-white">
@@ -174,13 +183,11 @@
                     <div class="relative w-full overflow-hidden bg-[#1A1A1A] aspect-video lg:aspect-auto lg:h-full lg:min-h-[300px] rounded-[14px]">
                       <video
                         id="hero-campus-video"
-                        src="/src/assets/videos/campus-tour.mp4"
-                        poster="/src/assets/images/campus-tour-poster.jpg"
-                        autoplay
+                        poster="/src/assets/images/campus-tour-poster.webp"
                         muted
                         loop
                         playsinline
-                        preload="metadata"
+                        preload="none"
                         aria-label="Illinois Tech Mumbai Vikhroli campus tour video"
                         class="h-full w-full object-cover"
                       ></video>
@@ -538,7 +545,7 @@
         </section>
 
         <!-- 3) AT A GLANCE RANKINGS STRIP -->
-        <section id="rankings" class="py-14 sm:py-20 bg-[#1A1A1A] text-white overflow-hidden">
+        <section id="rankings" class="defer-section py-14 sm:py-20 bg-[#1A1A1A] text-white overflow-hidden">
           <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="flex flex-col gap-2.5 max-w-2xl text-left items-start">
               <div class="inline-flex items-center gap-2.5">
@@ -560,7 +567,7 @@
           <!-- Mobile-only (< md) seamless infinite marquee -->
           <div data-marquee-viewport class="mt-8 md:hidden marquee-viewport no-scrollbar pb-2">
             <div data-marquee-track class="marquee-track marquee-track-rankings" data-paused="false">
-              <div class="flex items-stretch shrink-0 gap-3.5 pr-3.5">
+              <div data-marquee-source class="flex items-stretch shrink-0 gap-3.5 pr-3.5">
                 <article class="marquee-card shrink-0 w-[80vw] max-w-[344px] relative rounded-[20px] p-5 flex flex-col justify-between border bg-[#CC1F2F] border-[#CC1F2F]">
                   <div class="flex items-start justify-between gap-3">
                     <div class="font-display text-[26px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white tabular-nums">#1 in Illinois &amp; #22 in the USA</div>
@@ -625,78 +632,6 @@
                   <div class="flex items-start justify-between gap-3">
                     <div class="font-display text-[26px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white tabular-nums">80,000+</div>
                     <span aria-hidden="true" class="mt-1 h-2.5 w-2.5 shrink-0 bg-[#CC1F2F]"></span>
-                  </div>
-                  <div class="mt-4">
-                    <p class="text-[16px] font-semibold text-white leading-[1.4]">Founded in Chicago in 1890</p>
-                    <p class="mt-2 text-[13px] leading-[1.45] text-[#B8B3AA]">Global Illinois Tech Community</p>
-                  </div>
-                </article>
-              </div>
-              <div aria-hidden="true" class="marquee-duplicate flex items-stretch shrink-0 gap-3.5 pr-3.5">
-                <article class="marquee-card shrink-0 w-[80vw] max-w-[344px] relative rounded-[20px] p-5 flex flex-col justify-between border bg-[#CC1F2F] border-[#CC1F2F]">
-                  <div class="flex items-start justify-between gap-3">
-                    <div class="font-display text-[26px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white tabular-nums">#1 in Illinois &amp; #22 in the USA</div>
-                    <span class="mt-1 h-2.5 w-2.5 shrink-0 bg-[#F7941D]"></span>
-                  </div>
-                  <div class="mt-4">
-                    <p class="text-[16px] font-semibold text-white leading-[1.4]">Best Graduate Salaries</p>
-                    <p class="mt-2 text-[13px] leading-[1.45] text-white/90">Wall Street Journal / College Pulse 2026</p>
-                  </div>
-                </article>
-                <article class="marquee-card shrink-0 w-[80vw] max-w-[344px] relative rounded-[20px] p-5 flex flex-col justify-between border bg-[#232323] border-white/10">
-                  <div class="flex items-start justify-between gap-3">
-                    <div class="font-display text-[26px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white tabular-nums">Top 100 in the USA</div>
-                    <span class="mt-1 h-2.5 w-2.5 shrink-0 bg-[#CC1F2F]"></span>
-                  </div>
-                  <div class="mt-4">
-                    <p class="text-[16px] font-semibold text-white leading-[1.4]">World&apos;s Top Universities</p>
-                    <p class="mt-2 text-[13px] leading-[1.45] text-[#B8B3AA]">TIME magazine / Statista 2026</p>
-                  </div>
-                </article>
-                <article class="marquee-card shrink-0 w-[80vw] max-w-[344px] relative rounded-[20px] p-5 flex flex-col justify-between border bg-[#232323] border-white/10">
-                  <div class="flex items-start justify-between gap-3">
-                    <div class="font-display text-[26px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white tabular-nums">Top 100 in the USA</div>
-                    <span class="mt-1 h-2.5 w-2.5 shrink-0 bg-[#CC1F2F]"></span>
-                  </div>
-                  <div class="mt-4">
-                    <p class="text-[16px] font-semibold text-white leading-[1.4]">Undergraduate &amp; Graduate Computer Science Programs</p>
-                    <p class="mt-2 text-[13px] leading-[1.45] text-[#B8B3AA]">U.S. News &amp; World Report 2026, 2025</p>
-                  </div>
-                </article>
-                <article class="marquee-card shrink-0 w-[80vw] max-w-[344px] relative rounded-[20px] p-5 flex flex-col justify-between border bg-[#232323] border-white/10">
-                  <div class="flex items-start justify-between gap-3">
-                    <div class="font-display text-[26px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white tabular-nums">#64 in the USA</div>
-                    <span class="mt-1 h-2.5 w-2.5 shrink-0 bg-[#CC1F2F]"></span>
-                  </div>
-                  <div class="mt-4">
-                    <p class="text-[16px] font-semibold text-white leading-[1.4]">Best Schools for Computer Science</p>
-                    <p class="mt-2 text-[13px] leading-[1.45] text-[#B8B3AA]">Times Higher Education 2026</p>
-                  </div>
-                </article>
-                <article class="marquee-card shrink-0 w-[80vw] max-w-[344px] relative rounded-[20px] p-5 flex flex-col justify-between border bg-[#232323] border-white/10">
-                  <div class="flex items-start justify-between gap-3">
-                    <div class="font-display text-[26px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white tabular-nums">Best Business Schools</div>
-                    <span class="mt-1 h-2.5 w-2.5 shrink-0 bg-[#CC1F2F]"></span>
-                  </div>
-                  <div class="mt-4">
-                    <p class="text-[16px] font-semibold text-white leading-[1.4]">Recognised for the M.B.A.</p>
-                    <p class="mt-2 text-[13px] leading-[1.45] text-[#B8B3AA]">Princeton Review 2025</p>
-                  </div>
-                </article>
-                <article class="marquee-card shrink-0 w-[80vw] max-w-[344px] relative rounded-[20px] p-5 flex flex-col justify-between border bg-[#232323] border-white/10">
-                  <div class="flex items-start justify-between gap-3">
-                    <div class="font-display text-[26px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white tabular-nums">1 of 5 USA STEM Universities</div>
-                    <span class="mt-1 h-2.5 w-2.5 shrink-0 bg-[#CC1F2F]"></span>
-                  </div>
-                  <div class="mt-4">
-                    <p class="text-[16px] font-semibold text-white leading-[1.4]">Named an Opportunity College and University</p>
-                    <p class="mt-2 text-[13px] leading-[1.45] text-[#B8B3AA]">Carnegie Foundation / ACE 2025</p>
-                  </div>
-                </article>
-                <article class="marquee-card shrink-0 w-[80vw] max-w-[344px] relative rounded-[20px] p-5 flex flex-col justify-between border bg-[#252525] border-white/12">
-                  <div class="flex items-start justify-between gap-3">
-                    <div class="font-display text-[26px] font-extrabold leading-[1.1] tracking-[-0.02em] text-white tabular-nums">80,000+</div>
-                    <span class="mt-1 h-2.5 w-2.5 shrink-0 bg-[#CC1F2F]"></span>
                   </div>
                   <div class="mt-4">
                     <p class="text-[16px] font-semibold text-white leading-[1.4]">Founded in Chicago in 1890</p>
@@ -811,7 +746,7 @@
         </section>
 
         <!-- 4) GLOBAL MOBILITY PROGRAM -->
-        <section id="global-mobility" class="py-14 sm:py-20 bg-white border-y border-[#EAE5DD]">
+        <section id="global-mobility" class="defer-section py-14 sm:py-20 bg-white border-y border-[#EAE5DD]">
           <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="flex flex-col gap-2.5 max-w-2xl text-left items-start">
               <div class="inline-flex items-center gap-2.5">
@@ -1011,7 +946,7 @@
         </section>
 
         <!-- 5) CHOOSE YOUR PROGRAM -->
-        <section id="programs" class="py-14 sm:py-20 bg-white border-y border-[#EAE5DD]">
+        <section id="programs" class="defer-section py-14 sm:py-20 bg-white border-y border-[#EAE5DD]">
           <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
               <div class="flex flex-col gap-2.5 max-w-2xl text-left items-start">
@@ -1347,7 +1282,7 @@
         </section>
 
         <!-- 6) WHY ILLINOIS TECH MUMBAI -->
-        <section id="why-iit" class="py-14 sm:py-20 bg-[#FAF8F5]">
+        <section id="why-iit" class="defer-section py-14 sm:py-20 bg-[#FAF8F5]">
           <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="flex flex-col gap-2.5 max-w-2xl text-left items-start">
               <div class="inline-flex items-center gap-2.5">
@@ -1377,7 +1312,7 @@
                       </div>
                     </div>
                     <div class="relative overflow-hidden rounded-[22px] bg-[#EFECE6] shadow-[0_12px_32px_rgba(26,26,26,0.08)] aspect-[4/3]">
-                      <img src="/src/assets/images/graduation_moment_1797315865450.jpg" alt="Graduating students celebrating in academic regalia on a sunlit campus courtyard" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center transition-transform duration-500" />
+                      <img src="/src/assets/images/graduation_moment_1797315865450.webp" width="900" height="672" alt="Graduating students celebrating in academic regalia on a sunlit campus courtyard" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center transition-transform duration-500" />
                     </div>
                   </div>
                 </div>
@@ -1406,7 +1341,7 @@
                       </div>
                     </div>
                     <div class="relative overflow-hidden rounded-[22px] bg-[#EFECE6] shadow-[0_12px_32px_rgba(26,26,26,0.08)] aspect-[4/3]">
-                      <img src="/src/assets/images/mba_case_discussion_1797315862359.jpg" alt="Postgraduate management students in a seminar case discussion in a modern classroom" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center transition-transform duration-500" />
+                      <img src="/src/assets/images/mba_case_discussion_1797315862359.webp" width="900" height="672" alt="Postgraduate management students in a seminar case discussion in a modern classroom" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center transition-transform duration-500" />
                     </div>
                   </div>
                 </div>
@@ -1435,7 +1370,7 @@
                       </div>
                     </div>
                     <div class="relative overflow-hidden rounded-[22px] bg-[#EFECE6] shadow-[0_12px_32px_rgba(26,26,26,0.08)] aspect-[4/3]">
-                      <img src="/src/assets/images/ai_robotics_lab_1797315861870.jpg" alt="Students collaborating on an AI and robotics prototype in an innovation laboratory" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center transition-transform duration-500" />
+                      <img src="/src/assets/images/ai_robotics_lab_1797315861870.webp" width="900" height="672" alt="Students collaborating on an AI and robotics prototype in an innovation laboratory" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center transition-transform duration-500" />
                     </div>
                   </div>
                 </div>
@@ -1464,7 +1399,7 @@
                       </div>
                     </div>
                     <div class="relative overflow-hidden rounded-[22px] bg-[#EFECE6] shadow-[0_12px_32px_rgba(26,26,26,0.08)] aspect-[4/3]">
-                      <img src="/src/assets/images/student_whiteboard_pitch_1797315864102.jpg" alt="Student presenting project ideas to peers in front of a glass whiteboard in an innovation space" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-top transition-transform duration-500" />
+                      <img src="/src/assets/images/student_whiteboard_pitch_1797315864102.webp" width="900" height="672" alt="Student presenting project ideas to peers in front of a glass whiteboard in an innovation space" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-top transition-transform duration-500" />
                     </div>
                   </div>
                 </div>
@@ -1493,7 +1428,7 @@
         </section>
 
         <!-- 7) CAMPUS & CITY -->
-        <section id="campus" class="py-14 sm:py-20 bg-[#FAF8F5] overflow-hidden">
+        <section id="campus" class="defer-section py-14 sm:py-20 bg-[#FAF8F5] overflow-hidden">
           <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
               <div class="flex flex-col gap-2.5 max-w-2xl text-left items-start">
@@ -1539,12 +1474,12 @@
           <!-- Mobile-only (< md) seamless infinite marquee -->
           <div data-marquee-viewport class="mt-2 md:hidden marquee-viewport no-scrollbar pt-3 pb-2">
             <div data-marquee-track class="marquee-track marquee-track-campus" data-paused="false">
-              <div class="flex items-stretch shrink-0 gap-4 pr-4">
+              <div data-marquee-source class="flex items-stretch shrink-0 gap-4 pr-4">
                 <article class="marquee-card shrink-0 w-[80vw] max-w-[344px] flex flex-col">
                   <div class="relative">
                     <div aria-hidden="true" class="pointer-events-none absolute z-10 -top-2.5 -left-2.5"><div class="relative w-8 h-8"><span class="absolute top-0 left-0 w-5 h-5 bg-[#CC1F2F]"></span><span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#F7941D]"></span></div></div>
                     <div class="relative overflow-hidden rounded-[22px] bg-[#EFECE6] shadow-[0_12px_32px_rgba(26,26,26,0.08)] aspect-[16/10]">
-                      <img src="/src/assets/images/mumbai_skyline_golden_1797315863148.jpg" alt="Mumbai business district glass towers beside lush green mangrove reserves at golden hour" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
+                      <img src="/src/assets/images/mumbai_skyline_golden_1797315863148.webp" width="900" height="502" alt="Mumbai business district glass towers beside lush green mangrove reserves at golden hour" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
                     </div>
                   </div>
                   <h3 class="mt-4 font-display text-[20px] font-bold text-[#1A1A1A]">Godrej Business District, Vikhroli</h3>
@@ -1554,7 +1489,7 @@
                   <div class="relative">
                     <div aria-hidden="true" class="pointer-events-none absolute z-10 -top-2.5 -right-2.5"><div class="relative w-8 h-8"><span class="absolute top-0 left-0 w-5 h-5 bg-[#CC1F2F]"></span><span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#F7941D]"></span></div></div>
                     <div class="relative overflow-hidden rounded-[22px] bg-[#EFECE6] shadow-[0_12px_32px_rgba(26,26,26,0.08)] aspect-[16/10]">
-                      <img src="/src/assets/images/mumbai-campus-hall.jpg" alt="Real interior view of the Illinois Tech Mumbai open innovation hub and co-working spaces" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
+                      <img src="/src/assets/images/mumbai-campus-hall.webp" width="900" height="600" alt="Real interior view of the Illinois Tech Mumbai open innovation hub and co-working spaces" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
                     </div>
                   </div>
                   <h3 class="mt-4 font-display text-[20px] font-bold text-[#1A1A1A]">Labs, Innovation Hubs &amp; Co-working</h3>
@@ -1564,39 +1499,7 @@
                   <div class="relative">
                     <div aria-hidden="true" class="pointer-events-none absolute z-10 -top-2.5 -left-2.5"><div class="relative w-8 h-8"><span class="absolute top-0 left-0 w-5 h-5 bg-[#CC1F2F]"></span><span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#F7941D]"></span></div></div>
                     <div class="relative overflow-hidden rounded-[22px] bg-[#EFECE6] shadow-[0_12px_32px_rgba(26,26,26,0.08)] aspect-[16/10]">
-                      <img src="/src/assets/images/campus-real-classroom.jpg" alt="Real interior view of a tiered smart classroom at Illinois Tech Mumbai" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
-                    </div>
-                  </div>
-                  <h3 class="mt-4 font-display text-[20px] font-bold text-[#1A1A1A]">Smart Classrooms &amp; Student Life</h3>
-                  <p class="mt-1.5 text-[15px] leading-[1.55] text-[#59554F]">Executive seminar rooms, dining hall, gated security with CCTV and dedicated transport to the nearest public transit.</p>
-                </article>
-              </div>
-              <div aria-hidden="true" class="marquee-duplicate flex items-stretch shrink-0 gap-4 pr-4">
-                <article class="marquee-card shrink-0 w-[80vw] max-w-[344px] flex flex-col">
-                  <div class="relative">
-                    <div class="pointer-events-none absolute z-10 -top-2.5 -left-2.5"><div class="relative w-8 h-8"><span class="absolute top-0 left-0 w-5 h-5 bg-[#CC1F2F]"></span><span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#F7941D]"></span></div></div>
-                    <div class="relative overflow-hidden rounded-[22px] bg-[#EFECE6] shadow-[0_12px_32px_rgba(26,26,26,0.08)] aspect-[16/10]">
-                      <img src="/src/assets/images/mumbai_skyline_golden_1797315863148.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
-                    </div>
-                  </div>
-                  <h3 class="mt-4 font-display text-[20px] font-bold text-[#1A1A1A]">Godrej Business District, Vikhroli</h3>
-                  <p class="mt-1.5 text-[15px] leading-[1.55] text-[#59554F]">Set inside Mumbai&apos;s thriving corporate hub, overlooking one of India&apos;s largest privately managed mangrove reserves.</p>
-                </article>
-                <article class="marquee-card shrink-0 w-[80vw] max-w-[344px] flex flex-col">
-                  <div class="relative">
-                    <div class="pointer-events-none absolute z-10 -top-2.5 -right-2.5"><div class="relative w-8 h-8"><span class="absolute top-0 left-0 w-5 h-5 bg-[#CC1F2F]"></span><span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#F7941D]"></span></div></div>
-                    <div class="relative overflow-hidden rounded-[22px] bg-[#EFECE6] shadow-[0_12px_32px_rgba(26,26,26,0.08)] aspect-[16/10]">
-                      <img src="/src/assets/images/mumbai-campus-hall.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
-                    </div>
-                  </div>
-                  <h3 class="mt-4 font-display text-[20px] font-bold text-[#1A1A1A]">Labs, Innovation Hubs &amp; Co-working</h3>
-                  <p class="mt-1.5 text-[15px] leading-[1.55] text-[#59554F]">Purpose-built AI and computing labs, innovation hubs, collaborative co-working spaces and a modern library across a Wi-Fi campus.</p>
-                </article>
-                <article class="marquee-card shrink-0 w-[80vw] max-w-[344px] flex flex-col">
-                  <div class="relative">
-                    <div class="pointer-events-none absolute z-10 -top-2.5 -left-2.5"><div class="relative w-8 h-8"><span class="absolute top-0 left-0 w-5 h-5 bg-[#CC1F2F]"></span><span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#F7941D]"></span></div></div>
-                    <div class="relative overflow-hidden rounded-[22px] bg-[#EFECE6] shadow-[0_12px_32px_rgba(26,26,26,0.08)] aspect-[16/10]">
-                      <img src="/src/assets/images/campus-real-classroom.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
+                      <img src="/src/assets/images/campus-real-classroom.webp" width="848" height="478" alt="Real interior view of a tiered smart classroom at Illinois Tech Mumbai" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
                     </div>
                   </div>
                   <h3 class="mt-4 font-display text-[20px] font-bold text-[#1A1A1A]">Smart Classrooms &amp; Student Life</h3>
@@ -1613,7 +1516,7 @@
                 <div class="relative">
                   <div aria-hidden="true" class="pointer-events-none absolute z-10 -top-2.5 -left-2.5"><div class="relative w-8 h-8"><span class="absolute top-0 left-0 w-5 h-5 bg-[#CC1F2F]"></span><span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#F7941D]"></span></div></div>
                   <div class="relative overflow-hidden rounded-[22px] bg-[#EFECE6] shadow-[0_12px_32px_rgba(26,26,26,0.08)] aspect-[16/10]">
-                    <img src="/src/assets/images/mumbai_skyline_golden_1797315863148.jpg" alt="Mumbai business district glass towers beside lush green mangrove reserves at golden hour" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
+                    <img src="/src/assets/images/mumbai_skyline_golden_1797315863148.webp" width="900" height="502" alt="Mumbai business district glass towers beside lush green mangrove reserves at golden hour" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
                   </div>
                 </div>
                 <h3 class="mt-4 font-display text-[20px] font-bold text-[#1A1A1A]">Godrej Business District, Vikhroli</h3>
@@ -1624,7 +1527,7 @@
                 <div class="relative">
                   <div aria-hidden="true" class="pointer-events-none absolute z-10 -top-2.5 -right-2.5"><div class="relative w-8 h-8"><span class="absolute top-0 left-0 w-5 h-5 bg-[#CC1F2F]"></span><span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#F7941D]"></span></div></div>
                   <div class="relative overflow-hidden rounded-[22px] bg-[#EFECE6] shadow-[0_12px_32px_rgba(26,26,26,0.08)] aspect-[16/10]">
-                    <img src="/src/assets/images/mumbai-campus-hall.jpg" alt="Real interior view of the Illinois Tech Mumbai open innovation hub and co-working spaces" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
+                    <img src="/src/assets/images/mumbai-campus-hall.webp" width="900" height="600" alt="Real interior view of the Illinois Tech Mumbai open innovation hub and co-working spaces" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
                   </div>
                 </div>
                 <h3 class="mt-4 font-display text-[20px] font-bold text-[#1A1A1A]">Labs, Innovation Hubs &amp; Co-working</h3>
@@ -1635,7 +1538,7 @@
                 <div class="relative">
                   <div aria-hidden="true" class="pointer-events-none absolute z-10 -top-2.5 -left-2.5"><div class="relative w-8 h-8"><span class="absolute top-0 left-0 w-5 h-5 bg-[#CC1F2F]"></span><span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-[#F7941D]"></span></div></div>
                   <div class="relative overflow-hidden rounded-[22px] bg-[#EFECE6] shadow-[0_12px_32px_rgba(26,26,26,0.08)] aspect-[16/10]">
-                    <img src="/src/assets/images/campus-real-classroom.jpg" alt="Real interior view of a tiered smart classroom at Illinois Tech Mumbai" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
+                    <img src="/src/assets/images/campus-real-classroom.webp" width="848" height="478" alt="Real interior view of a tiered smart classroom at Illinois Tech Mumbai" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" data-fallback-img class="h-full w-full object-cover object-center" />
                   </div>
                 </div>
                 <h3 class="mt-4 font-display text-[20px] font-bold text-[#1A1A1A]">Smart Classrooms &amp; Student Life</h3>
@@ -1671,7 +1574,7 @@
         </section>
 
         <!-- 8) ALUMNI WHO SHAPED THE WORLD -->
-        <section id="alumni" class="py-14 sm:py-20 bg-white border-y border-[#EAE5DD]">
+        <section id="alumni" class="defer-section py-14 sm:py-20 bg-white border-y border-[#EAE5DD]">
           <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="flex flex-col gap-2.5 max-w-2xl text-left items-start">
               <div class="inline-flex items-center gap-2.5">
@@ -1766,7 +1669,7 @@
         </section>
 
         <!-- 9) FEES & SCHOLARSHIPS -->
-        <section id="fees" class="py-14 sm:py-20 bg-[#FAF8F5]">
+        <section id="fees" class="defer-section py-14 sm:py-20 bg-[#FAF8F5]">
           <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="flex flex-col gap-2.5 max-w-2xl text-left items-start">
               <div class="inline-flex items-center gap-2.5">
@@ -1936,7 +1839,7 @@
         </section>
 
         <!-- 10) ELIGIBILITY -->
-        <section id="eligibility" class="py-14 sm:py-20 bg-white border-y border-[#EAE5DD]">
+        <section id="eligibility" class="defer-section py-14 sm:py-20 bg-white border-y border-[#EAE5DD]">
           <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
               <div class="flex flex-col gap-2.5 max-w-2xl text-left items-start">
@@ -2029,7 +1932,7 @@
         </section>
 
         <!-- 11) HOW TO APPLY -->
-        <section id="admissions" class="py-14 sm:py-20 bg-[#FAF8F5]">
+        <section id="admissions" class="defer-section py-14 sm:py-20 bg-[#FAF8F5]">
           <div class="mx-auto max-w-6xl px-4 sm:px-6">
             <div class="flex flex-col gap-2.5 max-w-2xl text-left items-start">
               <div class="inline-flex items-center gap-2.5">
@@ -2129,7 +2032,7 @@
         </section>
 
         <!-- 12) FAQ -->
-        <section id="faq" class="py-14 sm:py-20 bg-white border-y border-[#EAE5DD]">
+        <section id="faq" class="defer-section py-14 sm:py-20 bg-white border-y border-[#EAE5DD]">
           <div class="mx-auto max-w-4xl px-4 sm:px-6">
             <div class="flex flex-col gap-2.5 max-w-2xl text-left items-start">
               <div class="inline-flex items-center gap-2.5">
@@ -2228,7 +2131,7 @@
         </section>
 
         <!-- 13) FINAL FORM SECTION -->
-        <section class="py-14 sm:py-20 bg-[#FAF8F5]">
+        <section class="defer-section py-14 sm:py-20 bg-[#FAF8F5]">
           <div class="mx-auto max-w-3xl px-4 sm:px-6">
             <div
               id="final-enquiry-form"
@@ -2430,7 +2333,7 @@
       </main>
 
       <!-- 14) FOOTER -->
-      <footer class="bg-[#1A1A1A] text-white pt-12 pb-14 border-t border-white/10">
+      <footer class="defer-section bg-[#1A1A1A] text-white pt-12 pb-14 border-t border-white/10">
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
             <div class="md:col-span-5">

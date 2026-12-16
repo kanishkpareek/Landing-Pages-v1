@@ -1,3 +1,5 @@
+import campusTourVideoUrl from './assets/videos/campus-tour.mp4';
+
 type ProgramLevel = 'UG' | 'PG';
 type EnquiryIntent = 'callback' | 'visit';
 
@@ -91,7 +93,7 @@ function initCountdown(): void {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 2. Hero Vikhroli Campus Tour Video (Autoplay + Viewport Pause + Sound)     */
+/* 2. Hero Vikhroli Campus Tour Video (Deferred Post-Paint Load + Sound)      */
 /* -------------------------------------------------------------------------- */
 function initHeroVideo(): void {
   const wrapper = document.getElementById('hero-video-wrapper');
@@ -100,18 +102,63 @@ function initHeroVideo(): void {
   if (!wrapper || !video || !soundBtn) return;
 
   let isMuted = true;
+  let isLoaded = false;
+  let isInView = true;
   video.defaultMuted = true;
   video.muted = true;
 
+  const ensureVideoLoaded = (forcePlay = false) => {
+    if (!isLoaded) {
+      video.src = campusTourVideoUrl;
+      video.preload = 'metadata';
+      video.load();
+      isLoaded = true;
+    }
+    if (isInView || forcePlay) {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          // Poster frame stays visible if browser blocks autoplay
+        });
+      }
+    }
+  };
+
+  // Defer attaching video src until after initial paint so LCP poster & fonts load instantaneously
+  const connection = (
+    navigator as Navigator & { connection?: { saveData?: boolean } }
+  ).connection;
+  const saveData = Boolean(connection?.saveData);
+
+  if (!saveData) {
+    const scheduleLoad = () => {
+      const ric = (
+        window as Window & {
+          requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        }
+      ).requestIdleCallback;
+      if (typeof ric === 'function') {
+        ric(() => ensureVideoLoaded(false), { timeout: 600 });
+      } else {
+        window.setTimeout(() => ensureVideoLoaded(false), 180);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      scheduleLoad();
+    } else {
+      window.addEventListener('load', scheduleLoad, { once: true });
+    }
+  }
+
   const playObserver = new IntersectionObserver(
     (entries) => {
-      const isVisible = entries[0]?.isIntersecting ?? false;
-      if (isVisible) {
+      isInView = entries[0]?.isIntersecting ?? false;
+      if (!isLoaded) return;
+      if (isInView) {
         const playPromise = video.play();
         if (playPromise && typeof playPromise.catch === 'function') {
-          playPromise.catch(() => {
-            // Poster frame stays visible if browser blocks autoplay
-          });
+          playPromise.catch(() => {});
         }
       } else if (!video.paused) {
         video.pause();
@@ -128,9 +175,7 @@ function initHeroVideo(): void {
   soundBtn.addEventListener('click', () => {
     isMuted = !isMuted;
     video.muted = isMuted;
-    if (video.paused) {
-      video.play().catch(() => {});
-    }
+    ensureVideoLoaded(true);
     soundBtn.setAttribute('aria-pressed', String(!isMuted));
     soundBtn.setAttribute(
       'aria-label',
@@ -167,10 +212,30 @@ function initMobileStickyBar(): void {
 }
 
 /* -------------------------------------------------------------------------- */
-/* 4. Mobile Infinite Marquee Touch Pause                                     */
+/* 4. Mobile Infinite Marquee (Dynamic Clone on Mobile + Touch Pause)         */
 /* -------------------------------------------------------------------------- */
 function initMarquees(): void {
+  const mobileQuery = window.matchMedia('(max-width: 767px)');
   const viewports = document.querySelectorAll<HTMLElement>('[data-marquee-viewport]');
+
+  const ensureClones = () => {
+    if (!mobileQuery.matches) return;
+    viewports.forEach((viewport) => {
+      const track = viewport.querySelector<HTMLElement>('[data-marquee-track]');
+      const source = viewport.querySelector<HTMLElement>('[data-marquee-source]');
+      if (!track || !source || track.querySelector('.marquee-duplicate')) return;
+
+      const clone = source.cloneNode(true) as HTMLElement;
+      clone.removeAttribute('data-marquee-source');
+      clone.classList.add('marquee-duplicate');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('img').forEach((img) => {
+        img.alt = '';
+      });
+      track.appendChild(clone);
+    });
+  };
+
   viewports.forEach((viewport) => {
     const track = viewport.querySelector<HTMLElement>('[data-marquee-track]');
     if (!track) return;
@@ -182,6 +247,9 @@ function initMarquees(): void {
     viewport.addEventListener('touchend', resume, { passive: true });
     viewport.addEventListener('touchcancel', resume, { passive: true });
   });
+
+  ensureClones();
+  mobileQuery.addEventListener('change', ensureClones);
 }
 
 /* -------------------------------------------------------------------------- */
